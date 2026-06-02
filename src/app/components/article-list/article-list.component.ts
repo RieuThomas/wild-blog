@@ -1,9 +1,9 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Article } from '../../models/article.models';
 import { ArticleThumbnail } from '../../article-thumbnail/article-thumbnail.component';
-import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-article-list',
@@ -14,15 +14,11 @@ import { AsyncPipe } from '@angular/common';
 })
 export class ArticleList implements OnInit {
 
+private apiService = inject(ApiService)
+
 articles$!: Observable<Article[]>
 
-http = inject(HttpClient)
-
-getArticles() {
-  this.articles$ = this.http.get<Article[]>("http://localhost:3000/articles")
-}
-
 ngOnInit(): void {
-  this.getArticles()
+  this.articles$ = this.apiService.getArticles()
 }
 }
